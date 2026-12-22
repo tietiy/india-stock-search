@@ -1,0 +1,23 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Unit tests (ranking)
+        run: npm test
+      - name: Build + size budget (< 12 KB gzip)
+        run: |
+          npm run build
+          node -e "const z=require('zlib'),f=require('fs');const n=z.gzipSync(f.readFileSync('search.min.js'),{level:9}).length;console.log('search.min.js gzip',n);if(n>12288)process.exit(1)"
+      - name: Browser tests (headless Chrome)
+        run: CHROME_PATH="$(which google-chrome || which chromium)" npm run test:browser

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Stock Search widget</title>
+<meta name="description" content="A free, embeddable search box for Indian (NSE) stocks. One script tag, no cookies, no tracking.">
+<style>
+  :root { --bg:#f8fafc; --fg:#0f172a; --mut:#475569; --card:#fff; --bd:#cbd5e1; --code:#f1f5f9; --acc:#1d4ed8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0b1220; --fg:#e2e8f0; --mut:#94a3b8; --card:#111827; --bd:#334155; --code:#0f172a; --acc:#93c5fd; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: clamp(26px, 5vw, 36px); margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 40px 0 12px; }
+  p.lead { color: var(--mut); margin: 0 0 24px; }
+  .hero { background: var(--card); border: 1px solid var(--bd); border-radius: 16px; padding: 24px 20px 32px; }
+  .hero tietiy-search { margin: 0 auto; max-width: 560px; }
+  .hint { color: var(--mut); font-size: 14px; text-align: center; margin: 14px 0 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .pv { border-radius: 14px; padding: 18px 16px 150px; border: 1px solid var(--bd); }
+  .pv.light { background: #ffffff; color: #111827; }
+  .pv.dark { background: #0b1220; color: #f1f5f9; border-color: #334155; }
+  .pv h3 { margin: 0 0 10px; font-size: 15px; }
+  .snip { background: var(--card); border: 1px solid var(--bd); border-radius: 12px; margin-bottom: 16px; overflow: hidden; }
+  .snip header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--bd); }
+  .snip header b { font-size: 15px; }
+  .snip header span { color: var(--mut); font-size: 13px; display: block; font-weight: normal; }
+  pre { margin: 0; padding: 14px; background: var(--code); overflow-x: auto; font: 13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  button.copy { font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 8px; border: 2px solid var(--acc); background: transparent; color: var(--fg); cursor: pointer; white-space: nowrap; }
+  button.copy:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--bd); vertical-align: top; }
+  code { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size: 0.92em; }
+  footer { margin-top: 48px; color: var(--mut); font-size: 14px; }
+  a { color: var(--acc); }
+</style>
+</head>
+<body>
+<main>
+  <h1>India Stock Search</h1>
+  <p class="lead">A free search box for Indian (NSE) stocks you can put on any website. Type a company name, NSE symbol or short name — pick a result to open its page on tietiy.in in a new tab. One script tag, no cookies, no tracking.</p>
+
+  <section class="hero" aria-label="Live demo">
+    <tietiy-search theme="auto" placeholder="Try “relia”, “hdfc bank” or “infy”"></tietiy-search>
+    <p class="hint">Use <kbd>↑</kbd> <kbd>↓</kbd> to choose and <kbd>Enter</kbd> to open.</p>
+  </section>
+
+  <h2>Light and dark</h2>
+  <div class="grid">
+    <div class="pv light"><h3>theme="light"</h3><tietiy-search theme="light"></tietiy-search></div>
+    <div class="pv dark"><h3>theme="dark"</h3><tietiy-search theme="dark"></tietiy-search></div>
+  </div>
+
+  <h2>Add it to your site</h2>
+
+  <div class="snip">
+    <header><b>Plain HTML<span>Paste where the box should appear.</span></b><button class="copy" data-for="c-html">Copy code</button></header>
+    <pre id="c-html"><code>&lt;script src="https://cdn.jsdelivr.net/gh/tietiy/india-stock-search@0.1/search.js" defer&gt;&lt;/script&gt;
+&lt;tietiy-search theme="auto"&gt;&lt;/tietiy-search&gt;</code></pre>
+  </div>
+
+  <div class="snip">
+    <header><b>WordPress<span>Editor → add a “Custom HTML” block → paste.</span></b><button class="copy" data-for="c-wp">Copy code</button></header>
+    <pre id="c-wp"><code>&lt;!-- India Stock Search (Custom HTML block) --&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/tietiy/india-stock-search@0.1/search.js" defer&gt;&lt;/script&gt;
+&lt;tietiy-search theme="auto" width="100%"&gt;&lt;/tietiy-search&gt;</code></pre>
+  </div>
+
+  <div class="snip">
+    <header><b>Blogger<span>Layout → Add a Gadget → “HTML/JavaScript” → paste.</span></b><button class="copy" data-for="c-bl">Copy code</button></header>
+    <pre id="c-bl"><code>&lt;script src="https://cdn.jsdelivr.net/gh/tietiy/india-stock-search@0.1/search.js" defer&gt;&lt;/script&gt;
+&lt;tietiy-search theme="auto" placeholder="Search a stock"&gt;&lt;/tietiy-search&gt;</code></pre>
+  </div>
+
+  <h2>Options</h2>
+  <table>
+    <thead><tr><th>Attribute</th><th>Values</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td><code>placeholder</code></td><td>Any text</td><td>Stock name or NSE symbol</td></tr>
+      <tr><td><code>theme</code></td><td><code>light</code>, <code>dark</code>, <code>auto</code> (follows the visitor’s system)</td><td><code>light</code></td></tr>
+      <tr><td><code>accent</code></td><td>Any CSS colour, e.g. <code>#0f766e</code></td><td>blue</td></tr>
+      <tr><td><code>width</code></td><td><code>420</code> (px) or any CSS width, e.g. <code>100%</code></td><td>fills its container</td></tr>
+      <tr><td><code>credit</code></td><td><code>off</code> hides the “Search by tietiy.in” line</td><td>shown</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Privacy</h2>
+  <p>No cookies, no tracking, no analytics. The only network request is the stock list (from tietiy.in). Opening a result adds <code>?ref=widget&amp;site=&lt;your domain&gt;</code> to the link so tietiy.in can see which sites send visitors.</p>
+
+  <footer>Code: MIT licence. Stock list: NSE data via <a href="https://tietiy.in/?ref=widget-demo">tietiy.in</a>, CC BY 4.0. This is a search tool only — it shows names and symbols, nothing else.</footer>
+</main>
+<script src="../search.js" defer></script>
+<script>
+  document.querySelectorAll("button.copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = document.getElementById(b.dataset.for).textContent;
+      var done = function () { b.textContent = "Copied ✓"; setTimeout(function () { b.textContent = "Copy code"; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+      else { fallback(text); done(); }
+    });
+  });
+  function fallback(t) {
+    var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select();
+    try { document.execCommand("copy"); } catch (e) {} a.remove();
+  }
+</script>
+</body>
+</html>

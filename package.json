@@ -1,0 +1,48 @@
+{
+  "name": "india-stock-search",
+  "version": "0.1.0",
+  "description": "Embeddable Indian (NSE) stock search box — one script tag, zero dependencies, no tracking. Data via tietiy.in.",
+  "main": "search.js",
+  "browser": "search.js",
+  "files": [
+    "search.js",
+    "search.min.js",
+    "fallback.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/rank.test.js",
+    "build": "terser search.js -c -m --comments '/^!/' -o search.min.js",
+    "fallback": "node scripts/build-fallback.mjs 200",
+    "size": "node scripts/size.mjs",
+    "test:browser": "node test/browser.mjs"
+  },
+  "keywords": [
+    "nse",
+    "india",
+    "stock",
+    "search",
+    "widget",
+    "web-component",
+    "autocomplete",
+    "custom-element"
+  ],
+  "homepage": "https://github.com/tietiy/india-stock-search#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tietiy/india-stock-search.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tietiy/india-stock-search/issues"
+  },
+  "author": "Abhishek Lalwani <https://tietiy.in>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "terser": "^5.51.4"
+  }
+}

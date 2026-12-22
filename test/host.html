@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Host page test</title>
+<style>
+  /* Deliberately hostile host CSS: the widget must not be affected. */
+  * { font-family: "Comic Sans MS", cursive; letter-spacing: 2px; }
+  input { background: hotpink !important; border: 0 !important; }
+  ul, li { list-style: square !important; color: red !important; }
+  body { margin: 0; padding: 40px 16px; background: var(--page, #f3f4f6); }
+  body.dark { --page: #030712; color: #fff; }
+  .box { max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 20px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>My finance blog</h1>
+  <tietiy-search id="w"></tietiy-search>
+</div>
+<script>
+  var p = new URLSearchParams(location.search), w = document.getElementById("w");
+  ["theme", "src", "credit", "accent", "width", "placeholder"].forEach(function (k) { if (p.has(k)) w.setAttribute(k, p.get(k)); });
+  if (p.get("theme") === "dark") document.body.className = "dark";
+</script>
+<script src="../search.js"></script>
+</body>
+</html>
