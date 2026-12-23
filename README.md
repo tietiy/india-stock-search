@@ -46,7 +46,7 @@ The box lives in a Shadow DOM, so your site's CSS cannot break it and its CSS ca
 
 ## Privacy
 
-- **No cookies, no tracking, no analytics.** No third-party scripts.
+- **No cookies or trackers. Links carry `?ref=widget` so we can count visits from the widget.** No third-party scripts.
 - The only network request the widget makes is the stock list, `https://tietiy.in/data/nse/search.json` — fetched once, the first time the box gets focus, then kept in memory and in the browser's `localStorage` for 24 hours. If it cannot be loaded, a small built-in list (`fallback.json`, top 200 stocks) is fetched from the same place as the script.
 - The only other traffic is the visitor's own click: the opened link carries `?ref=widget&site=<your domain>` so tietiy.in can see which sites send visitors. Nothing else is sent.
 

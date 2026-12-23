@@ -1,6 +1,7 @@
 /*! india-stock-search v0.1.0 | MIT | https://github.com/tietiy/india-stock-search
  * <tietiy-search> — an embeddable Indian (NSE) stock search box.
- * No cookies, no tracking, no analytics. The only network call is the stock
+ * No cookies or trackers. Links carry ?ref=widget so we can count visits from the widget.
+ * The only network call is the stock
  * list (search.json from tietiy.in, plus fallback.json if that fails).
  */
 (function () {
